@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cstring>
+#include <cmath>
 
 using namespace std;
 
@@ -29,7 +30,7 @@ int main(){
         double max = A[offset][offset];
         int max_pos = offset;
         for(int i = offset + 1; i < n; i++){
-            if(max < A[i][offset]){
+            if(fabs(max) < fabs(A[i][offset])){
                 max = A[i][offset];
                 max_pos = i;
             }
@@ -49,7 +50,7 @@ int main(){
         double pivot = A[offset][offset]; // max
         
         for(int i = offset; i < n; i++){
-            L[i][offset] /= pivot;
+            L[i][offset] = A[i][offset] / pivot;
             U[offset][i] = A[offset][i];
         }
 
