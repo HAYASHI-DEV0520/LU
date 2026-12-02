@@ -5,10 +5,12 @@
 using namespace std;
 
 double A[300][300];
+double original_A[300][300];
 double P[300][300];
 double L[300][300];
 double U[300][300];
 double b[300];
+double original_b[300];
 double x[300];
 
 double temp[300];
@@ -19,11 +21,13 @@ int main(){
     for(int i = 0; i < n; i++){
         for(int j = 0; j < n; j++){
             cin >> A[i][j];
+            original_A[i][j] = A[i][j];
         }
     }
 
     for(int i = 0; i < n; i++){
         cin >> b[i];
+        original_b[i] = b[i];
         P[i][i] = 1;
     }
 
@@ -68,7 +72,7 @@ int main(){
             prod += P[i][j] * b[j];
         }
         temp[i] = prod;
-    }
+    } // temp <- P*b
 
     memcpy(b, temp, sizeof(double) * n); // b <- P * b
 
@@ -92,5 +96,19 @@ int main(){
     for(int i = 0; i < n; i++){
         cout << x[i] << " ";
     }
+
+    double r = 0.0;
+
+    for(int i = 0; i < n; i++){
+        double prod = 0.0;
+        for(int j = 0; j < n; j++){
+            prod += original_A[i][j] * x[j]; // prod <- b(alter)
+        }
+        r += pow(prod - original_b[i], 2); // temp <- residual
+    }
+
+    r = sqrt(r);
+
+    cout << "r: " << r << endl;
 }
 
