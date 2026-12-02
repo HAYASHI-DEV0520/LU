@@ -5,6 +5,12 @@
 
 using namespace std;
 
+const double EPSILON = 1e-10;
+
+bool isZero(double value) {
+    return fabs(value) < EPSILON;
+}
+
 double A[300][300];
 double original_A[300][300];
 double P[300][300];
@@ -61,6 +67,11 @@ int main(){
         
         double pivot = A[offset][offset]; // max
         
+        if(isZero(pivot)){
+            cerr << "Error: Pivot is too small at offset " << offset << endl;
+            return 1;
+        }
+        
         for(int i = offset; i < n; i++){
             L[i][offset] = A[i][offset] / pivot;
             U[offset][i] = A[offset][i];
@@ -102,6 +113,11 @@ int main(){
     for(int i = n - 1; i >= 0; i--){
         for(int j = n - 1; j > i; j--){
             b[i] -= U[i][j] * x[j];
+        }
+
+        if(isZero(U[i][i])){
+            cerr << "Error: Diagonal element is too small at row " << i << endl;
+            return 1;
         }
         x[i] = b[i] / U[i][i];
     }
