@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cstring>
 #include <cmath>
+#include <iomanip>
 
 using namespace std;
 
@@ -96,6 +97,7 @@ int main(){
     for(int i = 0; i < n; i++){
         cout << x[i] << " ";
     }
+    cout << endl;
 
     double r = 0.0;
 
@@ -109,6 +111,6 @@ int main(){
 
     r = sqrt(r);
 
-    cout << "r: " << r << endl;
+    cout << "r: " << scientific << setprecision(4) << setw(10) << r << endl;
 }
 
