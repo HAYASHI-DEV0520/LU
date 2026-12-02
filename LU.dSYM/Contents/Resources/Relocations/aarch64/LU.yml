@@ -1,0 +1,15 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/jason/LU/LU'
+relocations:
+  - { offset: 0x45B3, size: 0x8, addend: 0x0, symName: __ZStL8__ioinit, symObjAddr: 0x32BC8, symBinAddr: 0x100008000, symSize: 0x0 }
+  - { offset: 0x4645, size: 0x8, addend: 0x0, symName: _A, symObjAddr: 0x32BD0, symBinAddr: 0x100008008, symSize: 0x0 }
+  - { offset: 0x465B, size: 0x8, addend: 0x0, symName: _P, symObjAddr: 0xE2850, symBinAddr: 0x1000B7C88, symSize: 0x0 }
+  - { offset: 0x4671, size: 0x8, addend: 0x0, symName: _L, symObjAddr: 0x1924D0, symBinAddr: 0x100167908, symSize: 0x0 }
+  - { offset: 0x4687, size: 0x8, addend: 0x0, symName: _U, symObjAddr: 0x242150, symBinAddr: 0x100217588, symSize: 0x0 }
+  - { offset: 0x46AA, size: 0x8, addend: 0x0, symName: _b, symObjAddr: 0x2F1DD0, symBinAddr: 0x1002C7208, symSize: 0x0 }
+  - { offset: 0x46C0, size: 0x8, addend: 0x0, symName: _temp, symObjAddr: 0x2F2730, symBinAddr: 0x1002C7B68, symSize: 0x0 }
+  - { offset: 0x47D9, size: 0x8, addend: 0x0, symName: __GLOBAL__sub_I_LU.cpp, symObjAddr: 0x9F8, symBinAddr: 0x1000010DC, symSize: 0x14 }
+  - { offset: 0x47F0, size: 0x8, addend: 0x0, symName: __Z41__static_initialization_and_destruction_0v, symObjAddr: 0x9BC, symBinAddr: 0x1000010A0, symSize: 0x3C }
+  - { offset: 0x480E, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0x0, symBinAddr: 0x1000006F0, symSize: 0x9B0 }
+...
