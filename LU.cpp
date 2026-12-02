@@ -9,6 +9,7 @@ double P[300][300];
 double L[300][300];
 double U[300][300];
 double b[300];
+double x[300];
 
 double temp[300];
 
@@ -61,24 +62,35 @@ int main(){
         }
     }
 
-    cout << "L:\n";
     for(int i = 0; i < n; i++){
+        double prod = 0.0;
         for(int j = 0; j < n; j++){
-            cout << L[i][j] << " ";
+            prod += P[i][j] * b[j];
         }
-        cout << endl;
+        temp[i] = prod;
     }
+
+    memcpy(b, temp, sizeof(double) * n); // b <- P * b
+
     for(int i = 0; i < n; i++){
-        for(int j = 0; j < n; j++){
-            cout << U[i][j] << " ";
+        for(int j = 0; j < i; j++){
+            b[i] -= L[i][j] * x[j];
         }
-        cout << endl;
+        x[i] = b[i];
+    } // x <- U*x
+
+    memcpy(b, x, sizeof(double) * n); // b <- U*x
+    memset(x, 0, sizeof(double) * n);
+
+    for(int i = n - 1; i >= 0; i--){
+        for(int j = n - 1; j > i; j--){
+            b[i] -= U[i][j] * x[j];
+        }
+        x[i] = b[i] / U[i][i];
     }
+
     for(int i = 0; i < n; i++){
-        for(int j = 0; j < n; j++){
-            cout << P[i][j] << " ";
-        }
-        cout << endl;
+        cout << x[i] << " ";
     }
 }
 
